@@ -15,13 +15,13 @@ public class EmployeeController {
 
     ArrayList<Employee> employees = new ArrayList<>();
 
-    // 1. Get all employees
+
     @GetMapping("/get")
     public ResponseEntity<?> getEmployees() {
         return ResponseEntity.status(200).body(employees);
     }
 
-    // 2. Add a new employee
+
     @PostMapping("/add")
     public ResponseEntity<?> addEmployee(@RequestBody @Valid Employee employee, Errors errors) {
         if (errors.hasErrors()) {
@@ -32,7 +32,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(new ApiResponse("Employee added"));
     }
 
-    // 3. Update an employee
+
     @PutMapping("/update/{id}")
     public ResponseEntity<?> updateEmployee(@PathVariable String id, @RequestBody @Valid Employee employee, Errors errors) {
         if (errors.hasErrors()) {
@@ -48,7 +48,7 @@ public class EmployeeController {
         return ResponseEntity.status(404).body(new ApiResponse("Employee not found"));
     }
 
-    // 4. Delete an employee
+
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteEmployee(@PathVariable String id) {
         for (int i = 0; i < employees.size(); i++) {
@@ -60,7 +60,7 @@ public class EmployeeController {
         return ResponseEntity.status(404).body(new ApiResponse("Employee not found"));
     }
 
-    // 5. Search employees by position
+
     @GetMapping("/position/{position}")
     public ResponseEntity<?> getByPosition(@PathVariable String position) {
         if (!position.equals("supervisor") && !position.equals("coordinator")) {
@@ -75,7 +75,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // 6. Get employees by age range
+
     @GetMapping("/age-range/{minAge}/{maxAge}")
     public ResponseEntity<?> getByAgeRange(@PathVariable int minAge, @PathVariable int maxAge) {
         if (minAge < 0 || maxAge < 0 || minAge > maxAge) {
@@ -90,7 +90,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // 7. Apply for annual leave
+
     @PutMapping("/apply-leave/{id}")
     public ResponseEntity<?> applyLeave(@PathVariable String id) {
         for (Employee e : employees) {
@@ -109,7 +109,7 @@ public class EmployeeController {
         return ResponseEntity.status(404).body(new ApiResponse("Employee not found"));
     }
 
-    // 8. Get employees with no annual leave
+
     @GetMapping("/no-annual-leave")
     public ResponseEntity<?> getNoAnnualLeave() {
         ArrayList<Employee> result = new ArrayList<>();
@@ -121,7 +121,7 @@ public class EmployeeController {
         return ResponseEntity.status(200).body(result);
     }
 
-    // 9. Promote employee
+
     @PutMapping("/promote/{requesterId}/{employeeId}")
     public ResponseEntity<?> promoteEmployee(@PathVariable String requesterId, @PathVariable String employeeId) {
         Employee requester = null;
